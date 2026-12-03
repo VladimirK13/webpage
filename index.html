@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Volodymyr Kuznietsov, physics Ph.D. student at the University of Houston. Research on the QCD critical point, heavy-ion collisions, and particle-number fluctuations.">
+  <title>Volodymyr Kuznietsov | Nuclear Physics Research</title>
+  <style>
+    :root {
+      --paper: #ffffff;
+      --ink: #151619;
+      --muted: #414650;
+      --accent: #174b96;
+      --line: #d5d9e0;
+      --panel: #f3f5f8;
+      --radius: 0.65rem;
+      --section-space: clamp(2.4rem, 5vw, 4.25rem);
+      --serif: Georgia, 'Times New Roman', serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+
+    h1, h2, h3, h4, p { margin: 0; }
+
+    section[id] { scroll-margin-top: 1rem; }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+    }
+
+    a:hover { color: var(--ink); }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .wrap {
+      width: min(70rem, calc(100% - clamp(2rem, 10vw, 8rem)));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      z-index: 1;
+      top: 0.75rem;
+      left: 1rem;
+      padding: 0.5rem 0.75rem;
+      background: var(--paper);
+      transform: translateY(-200%);
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem 2rem;
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .site-name {
+      font: bold 1.2rem/1.2 var(--serif);
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem clamp(0.85rem, 2vw, 1.65rem);
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-block;
+      padding-block: 0.45rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover, .nav-links a:focus-visible { text-decoration: underline; }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(14rem, 0.38fr);
+      grid-template-areas: 'bio portrait' 'interests portrait';
+      align-items: center;
+      gap: 1.5rem clamp(2rem, 6vw, 5.25rem);
+      padding-block: clamp(2.5rem, 6vw, 5rem);
+    }
+
+    .intro-copy { grid-area: bio; }
+
+    .affiliation {
+      color: var(--accent);
+      font-size: 0.94rem;
+      font-weight: 650;
+    }
+
+    h1 {
+      margin-block: 0.65rem 1.15rem;
+      font: 400 clamp(2.85rem, 6.2vw, 5.25rem)/1.01 var(--serif);
+      letter-spacing: -0.05em;
+      overflow-wrap: anywhere;
+    }
+
+    .bio {
+      color: var(--muted);
+      font-size: clamp(1.13rem, 2vw, 1.3rem);
+      max-width: 52ch;
+    }
+
+    .group-link { margin-top: 0.85rem; }
+
+    .portrait {
+      grid-area: portrait;
+      display: block;
+      width: min(16rem, 100%);
+      height: auto;
+      justify-self: end;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .interests {
+      grid-area: interests;
+      padding: 1rem 0 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .interests h2 {
+      color: var(--ink);
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .entry h3 {
+      font: 400 clamp(1.3rem, 2.4vw, 1.6rem)/1.25 var(--serif);
+    }
+
+    .interests ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.15rem 1.5rem;
+      padding-inline-start: 1.05rem;
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+    }
+
+    .interests li::marker, .research-points li::marker { color: var(--accent); }
+
+    .section {
+      display: grid;
+      grid-template-columns: minmax(11rem, 0.37fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 1.4rem clamp(1.5rem, 5vw, 4.75rem);
+      padding-block: var(--section-space);
+      border-top: 1px solid var(--line);
+    }
+
+    .section > h2, .section-title {
+      font: 400 clamp(1.9rem, 3.6vw, 2.65rem)/1.12 var(--serif);
+      letter-spacing: -0.035em;
+    }
+
+    .entries {
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .entry + .entry {
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .entry p {
+      margin-top: 0.36rem;
+      color: var(--muted);
+    }
+
+    .entry .citation { font-size: 0.94rem; }
+
+    .research-section { grid-template-columns: 1fr; }
+
+    .research-entries {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem clamp(1.5rem, 5vw, 4.25rem);
+    }
+
+    .research-entries .entry {
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .research-points {
+      display: grid;
+      gap: 0.55rem;
+      margin: 0.6rem 0 0;
+      padding-inline-start: 1.2rem;
+      color: var(--muted);
+    }
+
+    .featured-section {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      margin-bottom: var(--section-space);
+      padding: clamp(1.4rem, 4vw, 3.25rem);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+
+    .featured-copy h2 {
+      margin-bottom: 1.1rem;
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .featured-copy h3 {
+      font: 400 clamp(1.65rem, 3.1vw, 2.7rem)/1.12 var(--serif);
+      letter-spacing: -0.025em;
+    }
+
+    .featured-copy p { margin-top: 0.85rem; }
+
+    .featured-figure { margin: 0; }
+
+    .featured-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      padding: 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 0.4rem;
+      background: var(--paper);
+    }
+
+    .featured-figure figcaption {
+      margin-top: 0.65rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .slide-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.7rem;
+      padding: 0;
+      list-style: none;
+      font-size: 0.94rem;
+    }
+
+    .manage-slides { margin-top: 0.7rem; }
+
+    .slide-links a, .profile-links a {
+      display: inline-block;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: 0.3rem;
+      background: var(--paper);
+      font-weight: 550;
+      text-decoration: none;
+    }
+
+    .slide-links a:hover, .profile-links a:hover {
+      border-color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .background-sections {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(1.5rem, 5vw, 4rem);
+      padding-block: var(--section-space);
+      border-top: 1px solid var(--line);
+    }
+
+    .education {
+      padding: clamp(1.3rem, 3vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+
+    .work-experience { padding-top: clamp(1.3rem, 3vw, 2rem); }
+
+    .background-list {
+      margin: 1.25rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .background-list h3 { font: 400 1.3rem/1.25 var(--serif); }
+
+    .background-list p { color: var(--muted); }
+
+    .background-date { font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+
+    .education .background-list {
+      margin-inline-start: 0.25rem;
+      border-inline-start: 1px solid var(--accent);
+    }
+
+    .education .background-list li {
+      position: relative;
+      padding-inline-start: 1.15rem;
+    }
+
+    .education .background-list li + li { margin-top: 1.15rem; }
+
+    .education .background-list li::before {
+      position: absolute;
+      inset-block-start: 0.5rem;
+      inset-inline-start: -0.28rem;
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: var(--accent);
+      content: '';
+    }
+
+    .education .background-date {
+      margin-bottom: 0.22rem;
+      color: var(--accent);
+      font-weight: 650;
+    }
+
+    .background-detail { margin-top: 0.3rem; font-size: 0.94rem; }
+
+    .work-experience .background-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 0.25rem 1rem;
+      padding-block: 1rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .work-experience .background-list h3 + p { margin-top: 0.25rem; }
+
+    .work-experience .background-date { text-align: end; }
+
+    .publication-group > h3 {
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--accent);
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .publication-group > .entries { margin-top: 1.1rem; }
+
+    .publication-group + .publication-group { margin-top: 1.25rem; }
+
+    .publication-group h4 {
+      font: 400 1.3rem/1.32 var(--serif);
+    }
+
+    .profiles-section {
+      margin-block: 0 var(--section-space);
+      padding: clamp(1.4rem, 3vw, 2.25rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      align-items: center;
+    }
+
+    .profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    @media (max-width: 42rem) {
+      .intro, .section, .background-sections, .featured-section, .research-entries {
+        grid-template-columns: 1fr;
+      }
+
+      .intro { grid-template-areas: 'bio' 'portrait' 'interests'; }
+      .portrait { justify-self: start; }
+      .work-experience { padding-top: 0; }
+    }
+
+    @media (max-width: 30rem) {
+      .site-header nav { flex-basis: 100%; }
+
+      .nav-links {
+        display: grid;
+        grid-template-columns: repeat(3, max-content);
+        gap: 0.05rem clamp(0.85rem, 5vw, 1.5rem);
+      }
+
+      .work-experience .background-list li { grid-template-columns: 1fr; }
+      .work-experience .background-date { text-align: start; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header wrap">
+    <a class="site-name" href="#top">Volodymyr Kuznietsov</a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="#education">Education</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#talks">Talks</a></li>
+        <li><a href="#profiles">Profiles</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="wrap" id="main" tabindex="-1">
+    <section class="intro" aria-labelledby="name">
+      <div class="intro-copy">
+        <p class="affiliation">Physics Ph.D. student · <a href="https://www.uh.edu/graduate-school/">University of Houston Graduate School</a></p>
+        <h1 id="name">Volodymyr Kuznietsov</h1>
+        <p class="bio">I use molecular dynamics and statistical models to study how particle-number fluctuations in heavy-ion collisions can help us search for the critical point of strongly interacting matter.</p>
+        <p class="group-link"><a href="https://vovchenko.net/group/">Vovchenko’s Nuclear Theory Group</a></p>
+      </div>
+      <img class="portrait" src="assets/volodymyr-kuznietsov.jpg" alt="Portrait of Volodymyr Kuznietsov" width="256" height="256">
+      <aside class="interests" aria-labelledby="interests-title">
+        <h2 id="interests-title">Research interests</h2>
+        <ul>
+          <li>QCD phase diagram and critical point</li>
+          <li>Particle-number fluctuations and correlations</li>
+          <li>Charge conservation in heavy-ion collisions</li>
+        </ul>
+      </aside>
+    </section>
+
+    <div class="background-sections">
+      <section class="education" id="education" aria-labelledby="education-title">
+        <h2 id="education-title" class="section-title">Education</h2>
+        <ul class="background-list" role="list">
+          <li>
+            <p class="background-date"><time datetime="2023">2023</time>–present</p>
+            <h3>Ph.D. in Physics</h3>
+            <p>University of Houston</p>
+            <p class="background-detail">Advisor · Prof. Volodymyr Vovchenko</p>
+          </li>
+          <li>
+            <p class="background-date"><time datetime="2023">2023</time>–<time datetime="2026">2026</time></p>
+            <h3>M.Sc. in Physics</h3>
+            <p>University of Houston</p>
+            <p class="background-detail">Advisor · Prof. Volodymyr Vovchenko</p>
+          </li>
+          <li>
+            <p class="background-date"><time datetime="2018">2018</time>–<time datetime="2022">2022</time></p>
+            <h3>B.Sc. in Physics</h3>
+            <p>Taras Shevchenko National University of Kyiv</p>
+            <p class="background-detail">Advisor · Prof. Mark Gorenstein</p>
+            <p class="background-detail">Thesis · <cite>Critical phenomena and Bose condensation in matter with strong interaction</cite></p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="work-experience" id="work" aria-labelledby="work-title">
+        <h2 id="work-title" class="section-title">Work Experience</h2>
+        <ul class="background-list" role="list">
+          <li>
+            <div>
+              <h3>Teaching and Research Assistant</h3>
+              <p>University of Houston · Houston, USA</p>
+            </div>
+            <p class="background-date"><time datetime="2023-09">Sep 2023</time>–present</p>
+          </li>
+          <li>
+            <div>
+              <h3>Research Assistant</h3>
+              <p>Leibniz Institute for Solid State and Materials Research · Dresden, Germany</p>
+            </div>
+            <p class="background-date"><time datetime="2022-11">Nov 2022</time>–<time datetime="2023-08">Aug 2023</time></p>
+          </li>
+          <li>
+            <div>
+              <h3>Laboratory Assistant</h3>
+              <p>Bogolyubov Institute for Theoretical Physics · Kyiv, Ukraine</p>
+            </div>
+            <p class="background-date"><time datetime="2022-01">Jan 2022</time>–<time datetime="2022-08">Aug 2022</time></p>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="featured-section" id="featured-publication" aria-labelledby="featured-publication-title">
+      <div class="entry featured-copy">
+        <h2 id="featured-publication-title">Featured publication</h2>
+        <h3><a href="https://arxiv.org/abs/2608.10238">Extraction of baryon number susceptibilities at finite density from heavy-ion collisions</a></h3>
+        <p class="citation">Grégoire Pihan, Roman Poberezhniuk, Volodymyr A. Kuznietsov, and Volodymyr Vovchenko · arXiv:2608.10238 (2026)</p>
+        <p>We use net-proton cumulant measurements from the RHIC Beam Energy Scan to infer baryon number susceptibilities at finite density.</p>
+      </div>
+      <figure class="featured-figure">
+        <img src="assets/baryon-susceptibilities-figure-3.svg" width="598" height="487" alt="Plot of second-order baryon number susceptibility versus baryon chemical potential. The data-driven estimates rise above the lattice QCD bands at the highest chemical potentials.">
+        <figcaption><strong>Figure 3.</strong> Second-order baryon number susceptibility along the chemical freeze-out line, extracted from net-proton cumulants and compared with lattice QCD estimates. From <a href="https://arxiv.org/html/2608.10238v1#S0.F3">Pihan et al. (2026)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section research-section" id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research</h2>
+      <div class="entries research-entries">
+        <article class="entry">
+          <h3>Critical phenomena in molecular dynamics</h3>
+          <p>I use molecular dynamics to study how particle counts fluctuate near phase transitions, and how collective flow and the range of momenta a detector observes affect those signals.</p>
+          <ul class="research-points">
+            <li>In a Lennard-Jones fluid, we track how third- and fourth-order particle-number cumulants equilibrate near the critical point and how they depend on system size. <a href="https://arxiv.org/abs/2511.00755">Higher-order cumulants study</a></li>
+            <li>We compare fluctuations in spatial regions and momentum ranges. In our simulations, strong longitudinal flow helps make critical fluctuations visible in momentum space. <a href="https://arxiv.org/abs/2404.00476">Collective flow study</a></li>
+            <li>When we use protons as a proxy for baryons in the simulation, the large negative kurtosis predicted near the critical point is substantially reduced.</li>
+          </ul>
+        </article>
+        <article class="entry">
+          <h3>Baryon-number fluctuations in heavy-ion collisions</h3>
+          <ul class="research-points">
+            <li>We use Bayesian inference to extract baryon-number susceptibilities from net-proton cumulants measured by STAR at the RHIC Beam Energy Scan. The analysis combines hydrodynamics and maximum-entropy freeze-out with the detector’s acceptance and exact baryon-number conservation.</li>
+            <li>The extracted second-order susceptibility agrees with lattice QCD estimates up to a baryon chemical potential of about 300 MeV and lies above the lattice-based extrapolation used in the study at higher values. The third- and fourth-order susceptibilities are more weakly constrained. <a href="https://arxiv.org/abs/2608.10238">Susceptibility extraction paper</a></li>
+          </ul>
+        </article>
+        <article class="entry">
+          <h3>Global and local charge conservation</h3>
+          <ul class="research-points">
+            <li>With the Subensemble Acceptance Method (SAM 3.0), we calculate how exact conservation of several charges, such as baryon number, electric charge, and strangeness, changes cumulants measured in a limited part of a collision. <a href="https://arxiv.org/abs/2607.01783">SAM 3.0 paper</a></li>
+            <li>For oxygen–oxygen and lead–lead collisions at the LHC, we use local baryon conservation to predict net-proton cumulants through sixth order. The model shows that local conservation alone can produce a negative sixth-to-second cumulant ratio in a restricted acceptance. <a href="https://arxiv.org/abs/2605.30710">Local conservation study</a></li>
+          </ul>
+          <p><a href="https://github.com/UH-Physics-NuclearTheory/SAM3">SAM 3.0 research code on GitHub</a></p>
+        </article>
+        <article class="entry">
+          <h3>Phase transitions in interacting pion matter</h3>
+          <ul class="research-points">
+            <li>We compare mean-field and hybrid models of interacting pions, using lattice QCD results for the pion condensate density at zero temperature to fit the model parameters.</li>
+            <li>We study electric-charge fluctuations and the phase diagram. In both models, the Bose–Einstein condensation line meets the first-order liquid–gas transition line at the critical endpoint. <a href="https://arxiv.org/abs/2108.08140">Pion matter study</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="publications" aria-labelledby="publications-title">
+      <h2 id="publications-title">Publications</h2>
+      <div class="entries">
+        <section class="publication-group" aria-labelledby="journals-title">
+          <h3 id="journals-title">Journal articles</h3>
+          <div class="entries">
+            <!-- Copy an article block to add another paper. -->
+            <article class="entry">
+              <h4><a href="https://journals.aps.org/prc/abstract/10.1103/y9jn-p5c1">High-order cumulants and correlation functions near the critical point from molecular dynamics</a></h4>
+              <p class="citation">V. A. Kuznietsov, R. Poberezhniuk, M. I. Gorenstein, V. Koch, and V. Vovchenko</p>
+              <p class="citation"><cite>Physical Review C</cite> 113, 045209 (2026)</p>
+            </article>
+            <article class="entry">
+              <h4><a href="https://link.springer.com/article/10.1007/JHEP10%282026%29080">Subensemble acceptance method 3.0: general corrections to cumulants from exact conservation constraints</a></h4>
+              <p class="citation">R. Poberezhniuk, V. A. Kuznietsov, G. Pihan, and V. Vovchenko</p>
+              <p class="citation"><cite>Journal of High Energy Physics</cite> 10, 080 (2026) · <a href="https://arxiv.org/abs/2607.01783">arXiv:2607.01783</a></p>
+            </article>
+            <article class="entry">
+              <h4><a href="https://journals.aps.org/prc/abstract/10.1103/PhysRevC.110.015206">Coordinate versus momentum cuts and effects of collective flow on critical fluctuations</a></h4>
+              <p class="citation">V. A. Kuznietsov, M. I. Gorenstein, V. Koch, and V. Vovchenko</p>
+              <p class="citation"><cite>Physical Review C</cite> 110, 015206 (2024)</p>
+            </article>
+            <article class="entry">
+              <h4><a href="https://journals.aps.org/prc/abstract/10.1103/PhysRevC.107.055206">Molecular dynamics analysis of particle number fluctuations in the mixed phase of a first-order phase transition</a></h4>
+              <p class="citation">V. A. Kuznietsov, O. Savchuk, R. V. Poberezhnyuk, V. Vovchenko, M. I. Gorenstein, and H. Stoecker</p>
+              <p class="citation"><cite>Physical Review C</cite> 107, 055206 (2023)</p>
+            </article>
+            <article class="entry">
+              <h4><a href="https://journals.aps.org/prc/abstract/10.1103/PhysRevC.106.034319">Critical point influenced by Bose-Einstein condensation</a></h4>
+              <p class="citation">V. A. Kuznietsov, O. Savchuk, O. S. Stashko, and M. I. Gorenstein</p>
+              <p class="citation"><cite>Physical Review C</cite> 106, 034319 (2022)</p>
+            </article>
+            <article class="entry">
+              <h4><a href="https://journals.aps.org/prc/abstract/10.1103/PhysRevC.105.044903">Critical point particle number fluctuations from molecular dynamics</a></h4>
+              <p class="citation">V. A. Kuznietsov, O. Savchuk, M. I. Gorenstein, V. Koch, and V. Vovchenko</p>
+              <p class="citation"><cite>Physical Review C</cite> 105, 044903 (2022)</p>
+            </article>
+            <article class="entry">
+              <h4><a href="https://journals.aps.org/prc/abstract/10.1103/PhysRevC.104.055202">Critical point and Bose-Einstein condensation in pion matter</a></h4>
+              <p class="citation">V. A. Kuznietsov, O. S. Stashko, O. V. Savchuk, and M. I. Gorenstein</p>
+              <p class="citation"><cite>Physical Review C</cite> 104, 055202 (2021)</p>
+            </article>
+          </div>
+        </section>
+        <section class="publication-group" aria-labelledby="preprints-title">
+          <h3 id="preprints-title">Preprints</h3>
+          <div class="entries">
+            <article class="entry">
+              <h4><a href="https://arxiv.org/abs/2608.10238">Extraction of baryon number susceptibilities at finite density from heavy-ion collisions</a></h4>
+              <p class="citation">G. Pihan, R. Poberezhniuk, V. A. Kuznietsov, and V. Vovchenko</p>
+              <p class="citation">arXiv:2608.10238 (2026)</p>
+            </article>
+            <article class="entry">
+              <h4><a href="https://arxiv.org/abs/2605.30710">Canonical statistical hadronization with local baryon conservation for higher-order cumulants</a></h4>
+              <p class="citation">M. Ciacco, S. Kundu, V. A. Kuznietsov, M. Puccio, and V. Vovchenko</p>
+              <p class="citation">arXiv:2605.30710 (2026)</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section" id="talks" aria-labelledby="talks-title">
+      <div>
+        <h2 id="talks-title" class="section-title">Selected talks &amp; posters</h2>
+        <p class="manage-slides" id="manage-slides" hidden><a href="tools/add-slides.html">Add slides</a></p>
+      </div>
+      <div class="entries">
+        <article class="entry" data-slide-key="int-2025">
+          <h3><a href="https://www.int.washington.edu/program/schedule/1669/2">Simulations of fluctuations near the QCD critical point</a></h3>
+          <p class="citation">The QCD Critical Point: Are We There Yet? · Institute for Nuclear Theory, 4 November 2025 · Discussion lead</p>
+          <ul class="slide-links">
+            <li><a href="https://www.int.washington.edu/sites/default/files/schedule_session_files/Karpenko%20et%20al_Nov%204.pdf" target="_blank" rel="noopener">Workshop discussion slides (PDF)</a></li>
+          </ul>
+        </article>
+        <article class="entry" data-slide-key="quark-matter-2025">
+          <h3><a href="https://indico.cern.ch/event/1334113/contributions/6289786/">Microscopic study of non-Gaussian particle number fluctuations near the critical point</a></h3>
+          <p class="citation">Quark Matter 2025 · Parallel talk</p>
+        </article>
+        <article class="entry" data-slide-key="cpod-2024">
+          <h3><a href="https://doi.org/10.1051/epjconf/202531606003">Critical point fluctuations in heavy-ion collisions within molecular dynamics with expansion</a></h3>
+          <p class="citation">Critical Point and Onset of Deconfinement 2024 · Parallel talk · Proceedings</p>
+        </article>
+        <article class="entry" data-slide-key="sqm-2024">
+          <h3><a href="https://indico.in2p3.fr/event/29792/contributions/137110/">Critical point fluctuations in heavy-ion collisions within molecular dynamics with expansion</a></h3>
+          <p class="citation">Strangeness in Quark Matter (SQM), 4 June 2024 · Parallel talk</p>
+          <ul class="slide-links">
+            <li><a href="https://indico.in2p3.fr/event/29792/contributions/137110/attachments/85193/127448/Lennard%20Jones%20Molecular%20dynamics%20and%20the%20collective%20flow%20edit%20(2).pdf" target="_blank" rel="noopener">Conference slides (PDF)</a></li>
+          </ul>
+        </article>
+        <article class="entry" data-slide-key="quark-matter-2023">
+          <h3><a href="https://indico.cern.ch/event/1139644/contributions/5490436/">Molecular dynamics analysis of particle number fluctuations of a first-order phase transition</a></h3>
+          <p class="citation">Quark Matter 2023 · Poster</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section profiles-section" id="profiles" aria-labelledby="profiles-title">
+      <h2 id="profiles-title">Profiles</h2>
+      <ul class="profile-links">
+        <li><a href="https://scholar.google.com/citations?user=FWVUMJYAAAAJ&amp;hl=en">Google Scholar</a></li>
+        <li><a href="https://orcid.org/0000-0002-0148-4719">ORCID</a></li>
+        <li><a href="https://inspirehep.net/authors/3097318">INSPIRE</a></li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    if (location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname)) {
+      document.querySelector('#manage-slides').hidden = false;
+    }
+  </script>
+</body>
+</html>
