@@ -99,10 +99,10 @@
 
     .intro {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(14rem, 0.38fr);
-      grid-template-areas: 'bio portrait' 'interests portrait';
+      grid-template-columns: minmax(0, 1fr) clamp(17rem, 27vw, 20rem);
+      grid-template-areas: 'bio portrait' 'interests interests';
       align-items: center;
-      gap: 1.5rem clamp(2rem, 6vw, 5.25rem);
+      gap: clamp(1.75rem, 4vw, 2.75rem) clamp(2rem, 5vw, 4.5rem);
       padding-block: clamp(2.5rem, 6vw, 5rem);
     }
 
@@ -132,7 +132,7 @@
     .portrait {
       grid-area: portrait;
       display: block;
-      width: min(16rem, 100%);
+      width: min(20rem, 100%);
       height: auto;
       justify-self: end;
       border: 1px solid var(--line);
@@ -141,30 +141,47 @@
 
     .interests {
       grid-area: interests;
-      padding: 1rem 0 0;
-      border-top: 1px solid var(--line);
+      padding: clamp(1.1rem, 2.6vw, 1.8rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
     }
 
     .interests h2 {
-      color: var(--ink);
+      font: 400 1.5rem/1.2 var(--serif);
+    }
+
+    .interests ul {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem clamp(1.2rem, 3vw, 2.3rem);
+      padding: 0;
+      margin: 1rem 0 0;
+      list-style: none;
+    }
+
+    .interests li {
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .interests h3 {
+      color: var(--accent);
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+
+    .interests p {
+      margin-top: 0.3rem;
+      color: var(--muted);
       font-size: 0.94rem;
-      font-weight: 700;
     }
 
     .entry h3 {
       font: 400 clamp(1.3rem, 2.4vw, 1.6rem)/1.25 var(--serif);
     }
 
-    .interests ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.15rem 1.5rem;
-      padding-inline-start: 1.05rem;
-      margin: 0.35rem 0 0;
-      color: var(--muted);
-    }
-
-    .interests li::marker, .research-points li::marker { color: var(--accent); }
+    .research-points li::marker { color: var(--accent); }
 
     .section {
       display: grid;
@@ -403,6 +420,7 @@
 
       .intro { grid-template-areas: 'bio' 'portrait' 'interests'; }
       .portrait { justify-self: start; }
+      .interests ul { grid-template-columns: 1fr; }
       .work-experience { padding-top: 0; }
     }
 
@@ -445,13 +463,22 @@
         <p class="bio">I study fluctuations in heavy-ion collisions and what they can tell us about the QCD critical point. Most of my work uses molecular dynamics and statistical models.</p>
         <p class="group-link"><a href="https://vovchenko.net/group/">Vovchenko’s Nuclear Theory Group</a></p>
       </div>
-      <img class="portrait" src="assets/volodymyr-kuznietsov.jpg" alt="Portrait of Volodymyr Kuznietsov" width="256" height="256">
+      <img class="portrait" src="assets/volodymyr-kuznietsov.jpg" alt="Portrait of Volodymyr Kuznietsov" width="512" height="512">
       <aside class="interests" aria-labelledby="interests-title">
         <h2 id="interests-title">Research interests</h2>
-        <ul>
-          <li>QCD phase diagram and critical point</li>
-          <li>Particle-number fluctuations and correlations</li>
-          <li>Charge conservation in heavy-ion collisions</li>
+        <ul role="list">
+          <li>
+            <h3>QCD phase diagram and critical point</h3>
+            <p>Particle-number fluctuations, correlations, and charge conservation in heavy-ion collisions.</p>
+          </li>
+          <li>
+            <h3>Bose–Einstein condensation</h3>
+            <p>Phase transitions in interacting pion matter.</p>
+          </li>
+          <li>
+            <h3>Neutron stars</h3>
+            <p>Equation of state of dense matter.</p>
+          </li>
         </ul>
       </aside>
     </section>
@@ -641,8 +668,7 @@
           <p class="citation">Heavy Ion Theory Seminar at Lawrence Berkeley National Laboratory (LBL), 18 June 2025</p>
           <ul class="slide-links">
             <li><a href="https://vovchenko.net/files/pdf/talks/2025/Kuznietsov-HIT-2025.pdf" target="_blank" rel="noopener">Seminar slides (PDF)</a></li>
-            <li><a href="slides/critical-fluctuations-2026.pdf" target="_blank" rel="noopener">View February 2026 PDF</a></li>
-            <li><a href="slides/critical-fluctuations-2026.pdf" download>Download February 2026 PDF</a></li>
+            <li><a href="slides/critical-fluctuations-2026.pdf" download>Download February 2026 slides (PDF)</a></li>
           </ul>
         </article>
         <article class="entry" data-slide-key="sqm-2024">
@@ -656,8 +682,7 @@
           <h3>Critical point particle number fluctuations from molecular dynamics</h3>
           <p class="citation">Critical Point and Onset of Deconfinement (CPOD) 2022</p>
           <ul class="slide-links">
-            <li><a href="slides/critical-fluctuations-2022.pdf" target="_blank" rel="noopener">View December 2022 PDF</a></li>
-            <li><a href="slides/critical-fluctuations-2022.pdf" download>Download December 2022 PDF</a></li>
+            <li><a href="slides/critical-fluctuations-2022.pdf" download>Download December 2022 slides (PDF)</a></li>
           </ul>
         </article>
       </div>
