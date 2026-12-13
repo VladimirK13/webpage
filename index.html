@@ -404,13 +404,24 @@
       font: 400 1.3rem/1.32 var(--serif);
     }
 
-    .profiles-section {
-      margin-block: 0 var(--section-space);
+    .profiles-and-contact {
+      margin-block-end: var(--section-space);
       padding: clamp(1.4rem, 3vw, 2.25rem);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: var(--panel);
+    }
+
+    .profiles-and-contact > .section {
       align-items: center;
+      padding-block: 0;
+      border-top: 0;
+    }
+
+    .profiles-and-contact > .section + .section {
+      margin-top: 1.15rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--line);
     }
 
     .profile-links {
@@ -701,22 +712,24 @@
       </div>
     </section>
 
-    <section class="section profiles-section" id="profiles" aria-labelledby="profiles-title">
-      <h2 id="profiles-title">Profiles</h2>
-      <ul class="profile-links">
-        <li><a href="https://scholar.google.com/citations?user=FWVUMJYAAAAJ&amp;hl=en">Google Scholar</a></li>
-        <li><a href="https://orcid.org/0000-0002-0148-4719">ORCID</a></li>
-        <li><a href="https://inspirehep.net/authors/3097318">INSPIRE</a></li>
-      </ul>
-    </section>
+    <div class="profiles-and-contact">
+      <section class="section" id="profiles" aria-labelledby="profiles-title">
+        <h2 id="profiles-title">Profiles</h2>
+        <ul class="profile-links">
+          <li><a href="https://scholar.google.com/citations?user=FWVUMJYAAAAJ&amp;hl=en">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0002-0148-4719">ORCID</a></li>
+          <li><a href="https://inspirehep.net/authors/3097318">INSPIRE</a></li>
+        </ul>
+      </section>
 
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact me</h2>
-      <ul class="profile-links" role="list">
-        <li><a href="mailto:kuznietsovva13@gmail.com">kuznietsovva13@gmail.com</a></li>
-        <li><a href="https://www.linkedin.com/in/volodymyr-kuznietsov-393025280">LinkedIn</a></li>
-      </ul>
-    </section>
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact me</h2>
+        <ul class="profile-links" role="list">
+          <li><a href="mailto:kuznietsovva13@gmail.com">kuznietsovva13@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/volodymyr-kuznietsov-393025280">LinkedIn</a></li>
+        </ul>
+      </section>
+    </div>
   </main>
   <script>
     if (location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname)) {
