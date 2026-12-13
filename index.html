@@ -129,14 +129,23 @@
 
     .group-link { margin-top: 0.85rem; }
 
-    .portrait {
+    .intro-portrait {
       grid-area: portrait;
-      display: block;
       width: min(20rem, 100%);
-      height: auto;
       justify-self: end;
+    }
+
+    .portrait {
+      display: block;
+      width: 100%;
+      height: auto;
       border: 1px solid var(--line);
       border-radius: var(--radius);
+    }
+
+    .cv-link {
+      margin-top: 0.65rem;
+      text-align: center;
     }
 
     .interests {
@@ -419,7 +428,7 @@
       }
 
       .intro { grid-template-areas: 'bio' 'portrait' 'interests'; }
-      .portrait { justify-self: start; }
+      .intro-portrait { justify-self: start; }
       .interests ul { grid-template-columns: 1fr; }
       .work-experience { padding-top: 0; }
     }
@@ -451,6 +460,7 @@
         <li><a href="#publications">Publications</a></li>
         <li><a href="#talks">Talks</a></li>
         <li><a href="#profiles">Profiles</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
@@ -463,7 +473,10 @@
         <p class="bio">I study fluctuations in heavy-ion collisions and what they can tell us about the QCD critical point. Most of my work uses molecular dynamics and statistical models.</p>
         <p class="group-link"><a href="https://vovchenko.net/group/">Vovchenko’s Nuclear Theory Group</a></p>
       </div>
-      <img class="portrait" src="assets/volodymyr-kuznietsov.jpg" alt="Portrait of Volodymyr Kuznietsov" width="512" height="512">
+      <div class="intro-portrait">
+        <img class="portrait" src="assets/volodymyr-kuznietsov.jpg" alt="Portrait of Volodymyr Kuznietsov" width="512" height="512">
+        <p class="cv-link"><a href="cv.pdf" download="Volodymyr-Kuznietsov-CV.pdf">Download CV (PDF)</a></p>
+      </div>
       <aside class="interests" aria-labelledby="interests-title">
         <h2 id="interests-title">Research interests</h2>
         <ul role="list">
@@ -491,20 +504,20 @@
             <p class="background-date"><time datetime="2023">2023</time>–present</p>
             <h3>Ph.D. in Physics</h3>
             <p>University of Houston</p>
-            <p class="background-detail">Advised by Prof. Volodymyr Vovchenko</p>
+            <p class="background-detail">Research advisor: Prof. Volodymyr Vovchenko</p>
           </li>
           <li>
             <p class="background-date"><time datetime="2023">2023</time>–<time datetime="2026">2026</time></p>
             <h3>M.Sc. in Physics</h3>
             <p>University of Houston</p>
-            <p class="background-detail">Advised by Prof. Volodymyr Vovchenko</p>
+            <p class="background-detail">Research advisor: Prof. Volodymyr Vovchenko</p>
           </li>
           <li>
             <p class="background-date"><time datetime="2018">2018</time>–<time datetime="2022">2022</time></p>
             <h3>B.Sc. in Physics</h3>
             <p>Taras Shevchenko National University of Kyiv</p>
-            <p class="background-detail">Advised by Prof. Mark Gorenstein</p>
-            <p class="background-detail">Thesis titled <cite>Critical phenomena and Bose condensation in matter with strong interaction</cite></p>
+            <p class="background-detail">Research advisor: Prof. Mark Gorenstein</p>
+            <p class="background-detail">Thesis title: <cite>Critical phenomena and Bose condensation in matter with strong interaction</cite></p>
           </li>
         </ul>
       </section>
@@ -544,10 +557,11 @@
         <p class="citation">Grégoire Pihan, Roman Poberezhniuk, Volodymyr A. Kuznietsov, and Volodymyr Vovchenko</p>
         <p class="citation">arXiv:2608.10238 (2026)</p>
         <p>We used net-proton measurements from the RHIC Beam Energy Scan to estimate baryon-number susceptibilities at finite density.</p>
+        <p class="citation"><a href="https://arxiv.org/html/2608.10238v1#S0.F3">Figure 3</a> is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
       </div>
       <figure class="featured-figure">
         <img src="assets/baryon-susceptibilities-figure-3.svg" width="598" height="487" alt="Plot of second-order baryon number susceptibility versus baryon chemical potential. The data-driven estimates rise above the lattice QCD bands at the highest chemical potentials.">
-        <figcaption><strong>Figure 3.</strong> Second-order baryon number susceptibility along the chemical freeze-out line, extracted from net-proton cumulants and compared with lattice QCD estimates. From <a href="https://arxiv.org/html/2608.10238v1#S0.F3">Pihan et al. (2026)</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+        <figcaption><strong>Figure 3.</strong> Second-order baryon number susceptibility along the chemical freeze-out line, extracted from net-proton cumulants and compared with lattice QCD estimates.</figcaption>
       </figure>
     </section>
 
@@ -693,6 +707,13 @@
         <li><a href="https://scholar.google.com/citations?user=FWVUMJYAAAAJ&amp;hl=en">Google Scholar</a></li>
         <li><a href="https://orcid.org/0000-0002-0148-4719">ORCID</a></li>
         <li><a href="https://inspirehep.net/authors/3097318">INSPIRE</a></li>
+      </ul>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact me</h2>
+      <ul class="profile-links" role="list">
+        <li><a href="mailto:kuznietsovva13@gmail.com">kuznietsovva13@gmail.com</a></li>
       </ul>
     </section>
   </main>
