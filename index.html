@@ -19,6 +19,8 @@
       --serif: Georgia, 'Times New Roman', serif;
     }
 
+    html { scroll-padding-top: var(--site-header-height, 11rem); }
+
     * { box-sizing: border-box; }
 
     body {
@@ -51,8 +53,8 @@
     }
 
     .skip-link {
-      position: absolute;
-      z-index: 1;
+      position: fixed;
+      z-index: 2;
       top: 0.75rem;
       left: 1rem;
       padding: 0.5rem 0.75rem;
@@ -63,6 +65,13 @@
     .skip-link:focus { transform: translateY(0); }
 
     .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: var(--paper);
+    }
+
+    .site-header-content {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -445,13 +454,8 @@
     }
 
     @media (max-width: 30rem) {
+      .site-header-content { padding-block: 0.65rem; }
       .site-header nav { flex-basis: 100%; }
-
-      .nav-links {
-        display: grid;
-        grid-template-columns: repeat(3, max-content);
-        gap: 0.05rem clamp(0.85rem, 5vw, 1.5rem);
-      }
 
       .work-experience .background-list li { grid-template-columns: 1fr; }
       .work-experience .background-date { text-align: start; }
@@ -461,19 +465,21 @@
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header wrap">
-    <a class="site-name" href="#top">Volodymyr Kuznietsov</a>
-    <nav aria-label="Main navigation">
-      <ul class="nav-links">
-        <li><a href="#education">Education</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#talks">Talks</a></li>
-        <li><a href="#profiles">Profiles</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+  <header class="site-header">
+    <div class="site-header-content wrap">
+      <a class="site-name" href="#top">Volodymyr Kuznietsov</a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#education">Education</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#talks">Talks</a></li>
+          <li><a href="#profiles">Profiles</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main class="wrap" id="main" tabindex="-1">
@@ -732,6 +738,14 @@
     </div>
   </main>
   <script>
+    const siteHeader = document.querySelector('.site-header');
+    function updateSiteHeaderHeight() {
+      const height = siteHeader.getBoundingClientRect().height;
+      document.documentElement.style.setProperty('--site-header-height', `${height}px`);
+    }
+    updateSiteHeaderHeight();
+    new ResizeObserver(updateSiteHeaderHeight).observe(siteHeader);
+
     if (location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname)) {
       document.querySelector('#manage-slides').hidden = false;
     }
